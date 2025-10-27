@@ -1,5 +1,5 @@
 // ParcelableDashboardData.aidl
-package com.example.hostmapp;
+package com.example.dashboardserviceapp;
 
 // Declare any non-default types here with import statements
 

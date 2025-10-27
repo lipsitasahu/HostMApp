@@ -39,6 +39,15 @@ android {
         compose = true
         aidl = true
     }
+    sourceSets {
+        getByName("main") {
+            aidl {
+                srcDirs("src/main/aidl", "src/main/aidl/com",
+                    "src/main/aidl/com/example/dashboardserviceapp"
+                )
+            }
+        }
+    }
 }
 
 val roomVersion = "2.7.0-alpha06"

@@ -4,27 +4,27 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.hostmapp.screen.dashboard.DashboardScreen
 import com.example.hostmapp.screen.settings.SettingsScreen
-import com.example.hostmapp.service.DashboardDataService
 import viewmodel.DashboardViewModel
 import viewmodel.SettingsViewModel
 
 class MainActivity : ComponentActivity() {
-    val dashboardViewModel = DashboardViewModel()
+
+    private val dashboardViewModel = DashboardViewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val settingsViewModel = SettingsViewModel(this)
 
-        val intent = Intent(this, DashboardDataService::class.java)
-        startService(intent)
-        dashboardViewModel.bindService(this)
+
+        val serviceIntent = Intent("com.example.dashboardserviceapp.DASHBOARD_SERVICE")
+        serviceIntent.setPackage("com.example.dashboardserviceapp")
+        bindService(serviceIntent)
 
         setContent {
             val navController = rememberNavController()
@@ -43,6 +43,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun bindService(intent: Intent) {
+        dashboardViewModel.bindService(this)
     }
 
     override fun onDestroy() {
