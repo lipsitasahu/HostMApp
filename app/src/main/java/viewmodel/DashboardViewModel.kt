@@ -7,9 +7,8 @@ import android.content.ServiceConnection
 import android.os.IBinder
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.hostmapp.IDashboardInterface
-import com.example.hostmapp.ParcelableDashboardData
-import com.example.hostmapp.service.DashboardDataService
+import com.example.dashboardserviceapp.ParcelableDashboardData
+import com.example.dashboardserviceapp.IDashboardInterface
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,8 +41,8 @@ class DashboardViewModel : ViewModel() {
     }
 
     fun bindService(context: Context) {
-        val intent = Intent("com.example.hostmapp.DASHBOARD_SERVICE")
-        intent.setPackage("com.example.hostmapp")
+        val intent = Intent("com.example.dashboardserviceapp.DASHBOARD_SERVICE")
+        intent.setPackage("com.example.dashboardserviceapp")
         context.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
     }
 
